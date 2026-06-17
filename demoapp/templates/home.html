@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<form action="search" method="get">
+    <input type="text" name="name" placeholder="enter the name">
+    <input type="submit">
+</form>
+<table>
+{% if user.is_authenticated %}
+    <h3>Welcome, {{ user.username }}</h3>
+    <a href="/logout">Logout</a>
+{% else %}
+    <h3>Please Login</h3>
+    <a href="/login">Login</a>
+{% endif %}
+    <tr>
+        <th>name</th>
+        <th>age</th>
+    </tr>
+    {% for i in all %}
+    <tr>
+        <td>{{i.name}}</td>
+        <td>{{i.age}}</td>
+        <td> <a href="delete/{{i.id}}">delete</a>
+        <td> <a href="updates/{{i.id}}">edit</a>
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+</body>
+</html>

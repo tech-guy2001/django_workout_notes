@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    {% if user.is_authenticated %}
+    <h3>Welcome, {{ user.username }}</h3>
+    <a href="/logout">Logout</a>
+{% else %}
+    <h3>Please Login</h3>
+    <a href="/login">Login</a>
+{% endif %}
+         <form action=" postdata" method="post">
+            {% csrf_token  %}
+        <input type="text" name="name" placeholder="enter the name">
+        <input type="text" name="age" placeholder="enter the age">
+        <input type="submit">
+    </form>
+
+
+    
+         <form action="/updates/{{ob.id}}" method="post">
+            {% csrf_token  %}
+        <input type="text" name="name" value="{{ob.name}}" placeholder="enter the name">
+        <input type="text" name="age"  value="{{ob.age}}" placeholder="enter the age">
+        <input type="submit">
+    </form>
+
+
+    {% for i in all %}
+
+    <div class="pro">
+    
+    <img src="{{i.image.url}}" alt=""  height="100px" width="200px">
+    <div class="con">
+  <h2>{{i.name}}</h2>
+  <p>{{i.price}}</p>
+  <button> <a href="/addtocards/{{user.id}}/{{i.id}}">addtocards</a></button>
+    </div>
+    </div>
+    {% endfor %}
+
+
+    
+</body>
+</html>
